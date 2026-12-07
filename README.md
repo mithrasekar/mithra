@@ -1,4 +1,28 @@
-# mithra
+# Sri Durga Kadalai Mittai
 
-- `backend/` – backend service
-- `frontend/` – frontend app
+## Project structure
+
+```
+├── frontend/          # React app
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       ├── features/
+│       ├── hooks/
+│       ├── services/
+│       └── App.jsx
+├── backend/           # Node.js API
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── routes/
+│       ├── services/
+│       ├── validators/
+│       └── server.js
+└── database/
+    └── migrations/
+```
