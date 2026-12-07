@@ -1,7 +1,7 @@
 import pg from 'pg'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { env } from './env.js'
-import * as schema from '../db/schema.js'
+import * as schema from '../db/schema/index.js'
 
 export const pool = new pg.Pool({ connectionString: env.DATABASE_URL })
 

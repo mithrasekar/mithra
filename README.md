@@ -25,7 +25,9 @@ cp backend/.env.example backend/.env
 docker compose up -d
 
 # 3. Backend → http://localhost:5050
-cd backend && npm install && npm run dev
+cd backend && npm install
+npm run db:migrate && npm run db:seed   # first time only
+npm run dev
 
 # 4. Frontend → http://localhost:5180 (in a second terminal)
 cd frontend && npm install && npm run dev
@@ -38,6 +40,7 @@ Open http://localhost:5180 — it should say **Backend connected ✓ · Database
 | `npm run dev`                   | backend    | API with auto-restart (nodemon)   |
 | `npm run db:generate`           | backend    | Create a migration from the schema|
 | `npm run db:migrate`            | backend    | Apply migrations to the database  |
+| `npm run db:seed`               | backend    | Add starter categories & products |
 | `npm run dev` / `npm run build` | frontend   | Dev server / production build     |
 | `docker compose down`           | root       | Stop the database (data is kept)  |
 
@@ -55,7 +58,8 @@ Open http://localhost:5180 — it should say **Backend connected ✓ · Database
 │   └── src/
 │       ├── config/        env.js (validated env vars), db.js (Postgres + Drizzle)
 │       ├── middleware/    errorHandler.js, validate.js (Zod request validation)
-│       ├── db/schema.js   Drizzle table definitions
+│       ├── db/schema/     Drizzle tables: users, catalog, inventory, orders
+│       ├── db/seed.js     Starter categories and products
 │       ├── modules/       One folder per feature:
 │       │   └── customer_details/
 │       │       ├── api/          one .js file per endpoint handler
