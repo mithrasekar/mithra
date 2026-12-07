@@ -44,6 +44,15 @@ Open http://localhost:5180 — it should say **Backend connected ✓ · Database
 | `npm run dev` / `npm run build` | frontend   | Dev server / production build     |
 | `docker compose down`           | root       | Stop the database (data is kept)  |
 
+## API
+
+| Method | Endpoint                    | Description |
+|--------|-----------------------------|-------------|
+| GET    | `/api/health`               | Backend + database status |
+| GET    | `/api/categories`           | Active categories with product counts |
+| GET    | `/api/products`             | Product list. Query: `category` (slug), `search`, `featured=true`, `sort` (`name`, `price_asc`, `price_desc`, `newest`), `page`, `limit` (max 50) |
+| GET    | `/api/products/:slug`       | Product details with variants (price, available stock) and images |
+
 ## Project structure
 
 ```
