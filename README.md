@@ -69,7 +69,7 @@ Open http://localhost:5180 — it should say **Backend connected ✓ · Database
 │       ├── middleware/    errorHandler.js, validate.js (Zod request validation)
 │       ├── db/schema/     Drizzle tables: users, catalog, inventory, orders
 │       ├── db/seed.js     Starter categories and products
-│       ├── modules/       One folder per feature:
+│       ├── controllers/       One folder per feature:
 │       │   └── customer_details/
 │       │       ├── api/          one .js file per endpoint handler
 │       │       ├── query/        database queries

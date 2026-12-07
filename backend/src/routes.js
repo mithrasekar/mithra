@@ -1,8 +1,8 @@
 import { Router } from 'express'
-import healthRoutes from './modules/health/route.js'
-import categoryRoutes from './modules/categories/route.js'
-import productRoutes from './modules/products/route.js'
-import customerDetailsRoutes from './modules/customer_details/route.js'
+import healthRoutes from './controllers/health/route.js'
+import categoryRoutes from './controllers/categories/route.js'
+import productRoutes from './controllers/products/route.js'
+import customerDetailsRoutes from './controllers/customer_details/route.js'
 
 const router = Router()
 
