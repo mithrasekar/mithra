@@ -1,12 +1,23 @@
-const http = require('http');
+import express from 'express'
+import cors from 'cors'
+import helmet from 'helmet'
+import morgan from 'morgan'
+import { env } from './config/env.js'
+import routes from './routes.js'
+import { notFound, errorHandler } from './middleware/errorHandler.js'
 
-const PORT = process.env.PORT || 5000;
+const app = express()
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ message: 'Sri Durga Kadalai Mittai API is running' }));
-});
+app.use(helmet())
+app.use(cors({ origin: env.CLIENT_URL }))
+app.use(express.json())
+app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+app.use('/api', routes)
+
+app.use(notFound)
+app.use(errorHandler)
+
+app.listen(env.PORT, () => {
+  console.log(`API running on http://localhost:${env.PORT}`)
+})
